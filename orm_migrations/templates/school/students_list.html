@@ -1,0 +1,12 @@
+{% for student in object_list %}
+    <h2>{{ student.name }}</h2>
+    {% if student.teachers.exists %}
+        <ul>
+            {% for teacher in student.teachers.all %}
+                <li>{{ teacher.name }}: {{ teacher.subject }}</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>Ученик пока не закреплен ни за одним учителем.</p>
+    {% endif %}
+{% endfor %}
